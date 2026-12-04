@@ -3,90 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Рыбка под тебя — подбор аквариумных рыбок за 5 вопросов</title>
-<meta name="description" content="Мини-опрос: 5 вопросов — и мы подскажем, какие рыбки подойдут именно твоему аквариуму. Цены, характер, советы.">
+<title>Рыбка под тебя 🐠</title>
 <style>
-@keyframes float-up{0%{transform:translateY(0) scale(1);opacity:.7}100%{transform:translateY(-120px) scale(1.6);opacity:0}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes bob2{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(3deg)}}
-@keyframes swim{0%{transform:translateX(-8vw) scaleX(1)}49%{transform:translateX(105vw) scaleX(1)}50%{transform:translateX(105vw) scaleX(-1)}99%{transform:translateX(-8vw) scaleX(-1)}100%{transform:translateX(-8vw) scaleX(1)}}
-@keyframes fade-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(.93)}100%{transform:scale(1)}}
-@keyframes wave{0%{background-position:0 0}100%{background-position:80px 0}}
-:root{--bg:#04263b;--bg2:#0a4a63;--card:#0f3550e6;--card2:#123f63;--text:#eafcff;--muted:#a4d6e2;--accent:#22d3ee;--accent2:#ffb4a2;--gold:#ffd166}
-*{margin:0;padding:0;box-sizing:border-box}
-html{height:100%}
-body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:24px 16px;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg) 70%);position:relative;overflow-x:hidden}
-.bubbles{position:fixed;inset:0;pointer-events:none;z-index:0}
-.bubbles i{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.5),rgba(34,211,238,.15) 60%,transparent);animation:float-up linear infinite}
-.fishbg{position:fixed;font-size:34px;opacity:.14;z-index:0;pointer-events:none;animation:swim linear infinite}
-main{max-width:520px;width:100%;position:relative;z-index:1}
-.bubble{background:linear-gradient(165deg,var(--card),var(--card2));border-radius:24px;padding:28px 22px;box-shadow:0 14px 44px rgba(0,0,0,.45),0 0 0 1px rgba(34,211,238,.15),inset 0 1px 0 rgba(255,255,255,.08);margin-bottom:16px;animation:fade-in .5s ease both}
-h1{font-size:25px;margin-bottom:8px}
-h1 .fishe{display:inline-block;animation:bob 2.6s ease-in-out infinite}
-.tag{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:14px;text-transform:uppercase}
-.desc{color:var(--muted);line-height:1.55;font-size:15px}
-.qnum{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:10px}
-.bar{height:8px;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden;margin-bottom:18px}
-.bar i{display:block;height:100%;width:0;transition:width .5s cubic-bezier(.4,1.4,.5,1);background:linear-gradient(90deg,#22d3ee,#7dd3fc,#22d3ee);background-size:200% 100%;animation:wave 1.6s linear infinite}
-.question{font-size:19px;font-weight:600;margin-bottom:16px;line-height:1.35}
-.answers{display:flex;flex-direction:column;gap:10px}
-.ans{position:relative;background:rgba(255,255,255,.07);border:1.5px solid rgba(125,211,252,.25);color:var(--text);border-radius:14px;padding:13px 16px;font-size:15px;text-align:left;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;animation:fade-in .45s ease both;animation-delay:calc(var(--i)*60ms)}
-.ans:before{content:'🎣'}
-.ans:nth-child(2):before{content:'🫧'}
-.ans:nth-child(3):before{content:'🪸'}
-.ans:nth-child(4):before{content:'🌊'}
-.ans:hover{border-color:var(--accent);background:rgba(34,211,238,.16);transform:translateY(-2px);box-shadow:0 6px 18px rgba(34,211,238,.2)}
-.ans:active{transform:scale(.97) translateY(0)}
-.btn{background:linear-gradient(135deg,#22d3ee,#0ea5b7);color:#03212b;border:none;border-radius:14px;padding:14px 22px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 20px rgba(34,211,238,.35);transition:transform .15s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 26px rgba(34,211,238,.5)}
-.btn:active{animation:pop .3s ease}
+:root{--bg:#041f2e;--bg2:#072b3d;--card:#0a3a52;--line:#134e6d;--txt:#d9f2ff;--muted:#7fb3c8;
+ --acc:#22d3ee;--acc2:#67e8f9;--gold:#ffd166;--warn:#ff8e7a;--ok:#4ade80;--shadow:0 10px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:
+ radial-gradient(120% 90% at 50% -10%,#0a3d5c 0%,var(--bg2) 45%,var(--bg) 100%);
+ color:var(--txt);min-height:100vh;overflow-x:hidden}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(60% 40% at 80% 90%,rgba(34,211,238,.08),transparent 60%)}
+#wrap{max-width:480px;margin:0 auto;padding:18px 16px 96px;position:relative;z-index:1}
+
+/* пузырьки фона */
+.bubble{position:fixed;bottom:-40px;border-radius:50%;border:1px solid rgba(103,232,249,.35);
+ background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.35),rgba(255,255,255,.05) 45%,transparent 70%);
+ animation:rise linear infinite;z-index:0;pointer-events:none}
+@keyframes rise{to{transform:translateY(-120vh)}}
+
+h1{font-size:26px;text-align:center;font-weight:800;letter-spacing:.3px}
+h1 .fishe{display:inline-block;animation:rock 2.6s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-4px)}}
+.tag{color:var(--acc2);text-align:center;font-size:13px;margin-top:4px}
+.desc{color:var(--muted);text-align:center;font-size:14px;line-height:1.55;margin-top:10px}
+.hint{text-align:center;color:var(--muted);font-size:12px;margin:6px 0 12px}
+
+/* аквариум */
 .tank{position:relative;height:230px;margin:14px 0 8px;border-radius:18px;overflow:hidden;
-  background:linear-gradient(180deg,#0d4763,#082f43 55%,#0b3a52);border:1px solid rgba(34,211,238,.35);
-  box-shadow:inset 0 0 40px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.35);cursor:pointer}
-.tank:after{content:"";position:absolute;inset:0;background:radial-gradient(140% 80% at 50% -10%,rgba(125,211,252,.22),transparent 55%);pointer-events:none}
-.tank .glare{position:absolute;top:6px;left:8px;width:38%;height:14px;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(4px);pointer-events:none;transform:rotate(-3deg)}
-.swimmer{position:absolute;will-change:transform;left:0;top:0;transform:scaleX(-1);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));line-height:1;transition:opacity .3s}
-.kelp{position:absolute;bottom:-4px;font-size:34px;opacity:.5;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite;pointer-events:none;filter:saturate(.8)}
-.kelp:nth-child(odd){animation-duration:4.3s}
+ background:linear-gradient(180deg,#0d4763,#082f43 55%,#0b3a52);border:1px solid rgba(34,211,238,.35);
+ box-shadow:inset 0 0 40px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12),var(--shadow);cursor:pointer}
+.tank-mini{height:110px;margin:12px 0 2px}
+.tank:after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(140% 80% at 50% -10%,rgba(125,211,252,.22),transparent 55%)}
+.swimmer{position:absolute;will-change:transform;line-height:1;left:0;top:0;
+ filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));transition:opacity .3s}
+.kelp{position:absolute;bottom:-4px;font-size:34px;opacity:.5;transform-origin:50% 100%;
+ animation:sway 3.4s ease-in-out infinite;pointer-events:none;filter:saturate(.8)}
+.kelp2{animation-duration:4.3s}
 @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
-.tank-mini{height:120px;margin:10px 0 4px;border-radius:14px}
 .peb{position:absolute;bottom:2px;font-size:13px;opacity:.55;pointer-events:none}
-.hint{text-align:center;color:var(--muted);font-size:12px;margin-bottom:14px;letter-spacing:.3px}
-.fishcard{background:linear-gradient(165deg,var(--card),var(--card2));border-radius:20px;padding:22px;margin-bottom:12px;border:1px solid rgba(34,211,238,.3);box-shadow:0 8px 26px rgba(0,0,0,.35);animation:fade-in .5s ease both;animation-delay:calc(var(--i)*140ms);position:relative;overflow:hidden}
-.fishcard:after{content:'🐠';position:absolute;right:14px;top:16px;font-size:22px;opacity:.5;animation:bob2 3.2s ease-in-out infinite}
-.fname{font-size:21px;font-weight:700;color:var(--accent)}
-.fprice{display:inline-block;background:rgba(255,209,102,.16);color:var(--gold);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:700;margin:6px 0}
-.fmeta{color:var(--muted);font-size:14px;margin-bottom:10px}
-.fwhy{background:rgba(34,211,238,.08);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 12px 12px 0;font-size:14px;line-height:1.55;color:#cdeff7;margin-top:8px}
-.warn{background:rgba(255,118,98,.13);border-left:3px solid #ff7662;padding:10px 14px;border-radius:0 12px 12px 0;font-size:14px;margin-top:10px;line-height:1.5}
-.again{margin-top:8px;background:rgba(255,255,255,.08);border:1.5px solid rgba(125,211,252,.3);color:var(--text);border-radius:14px;padding:12px 20px;font-size:15px;cursor:pointer;font-family:inherit;transition:.2s}
-.again:hover{border-color:var(--accent);transform:translateY(-2px)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding-top:6px;opacity:.85}
+
+/* кнопки */
+button{font-family:inherit;cursor:pointer;border:none}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--acc),#0891b2);color:#03242e;font-weight:800;
+ font-size:16px;padding:15px 34px;border-radius:999px;letter-spacing:.3px;transition:transform .15s,box-shadow .15s;
+ box-shadow:0 8px 22px rgba(34,211,238,.35)}
+.btn:active{transform:scale(.94)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(34,211,238,.5)}
+.center{text-align:center;margin-top:18px}
+
+/* вопросы */
+.qnum{color:var(--acc2);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-top:8px;text-align:center}
+.bar{height:7px;background:rgba(255,255,255,.09);border-radius:99px;margin:10px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));
+ border-radius:99px;transition:width .5s cubic-bezier(.22,1,.36,1);animation:wave 2.4s linear infinite}
+.bar i:after{content:"";float:right;width:24px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+@keyframes wave{0%{background-position:0 0}100%{background-position:48px 0}}
+.question{font-size:20px;font-weight:700;text-align:center;margin-bottom:16px}
+.answers{display:flex;flex-direction:column;gap:10px}
+.ans{--i:0;background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:15.5px;font-weight:600;
+ padding:15px 18px;border-radius:15px;text-align:left;transition:transform .15s,box-shadow .2s,border-color .2s;
+ opacity:0;animation:popin .45s calc(var(--i)*.08s) cubic-bezier(.22,1.4,.36,1) forwards}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.ans:hover{border-color:var(--acc);box-shadow:0 0 0 3px rgba(34,211,238,.15);transform:translateY(-2px)}
+.ans:active{transform:scale(.97)}
+
+/* результат */
+.fishcard{--i:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;
+ position:relative;overflow:hidden;opacity:0;animation:cardin .6s calc(var(--i)*.14s) cubic-bezier(.22,1.2,.36,1) forwards}
+@keyframes cardin{from{opacity:0;transform:translateY(26px) rotate(-1.2deg)}to{opacity:1;transform:none}}
+.fishcard:before{content:"🐠";position:absolute;right:12px;top:8px;font-size:22px;opacity:.5;
+ animation:rock 3.2s ease-in-out infinite}
+.fname{font-size:20px;font-weight:800}
+.fprice{color:var(--gold);font-weight:800;font-size:17px;margin-top:2px}
+.fmeta{color:var(--muted);font-size:12.5px;margin:6px 0 8px}
+.warn{background:rgba(255,142,122,.12);border:1px solid rgba(255,142,122,.4);color:#ffc2b5;
+ padding:9px 12px;border-radius:10px;font-size:13px;margin-top:8px}
+.fwhy{color:var(--acc2);font-size:13px;margin-top:10px;line-height:1.5}
+.addbtn{margin-top:12px;background:linear-gradient(135deg,var(--acc),#0891b2);color:#03242e;font-weight:800;
+ padding:12px 18px;border-radius:12px;font-size:14.5px;transition:transform .15s;box-shadow:0 6px 16px rgba(34,211,238,.3)}
+.addbtn:active{transform:scale(.95)}
+.again{background:none;border:1.5px solid var(--line);color:var(--muted);padding:12px 22px;border-radius:999px;font-weight:600}
+.again:hover{border-color:var(--acc);color:var(--txt)}
+
+/* нижняя навигация */
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(4,28,41,.92);backdrop-filter:blur(12px);
+ border-top:1px solid var(--line);display:flex;justify-content:center}
+#nav .inner{display:flex;width:100%;max-width:480px}
+.navbtn{flex:1;background:none;color:var(--muted);padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+ display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;position:relative;
+ transition:color .2s}
+.navbtn .ic{font-size:21px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.navbtn.on{color:var(--acc)}
+.navbtn.on .ic{transform:translateY(-3px) scale(1.18)}
+.navbtn.on:after{content:"";position:absolute;top:0;width:34px;height:3px;border-radius:99px;background:var(--acc);
+ animation:glide .3s cubic-bezier(.22,1.4,.36,1)}
+@keyframes glide{from{transform:scale(0)}to{transform:scale(1)}}
+.badge{position:absolute;top:2px;right:calc(50% - 30px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;
+ background:var(--gold);color:#4a3200;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;
+ transform:scale(0);transition:transform .3s cubic-bezier(.34,1.8,.64,1)}
+.badge.show{transform:scale(1)}
+
+/* каталог */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:14px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center;
+ transition:transform .18s,border-color .2s;animation:popin .5s cubic-bezier(.22,1.3,.36,1) backwards}
+.gcard:hover{transform:translateY(-3px);border-color:var(--acc)}
+.gcard .gpic{font-size:34px;line-height:1.2;animation:rock 3s ease-in-out infinite}
+.gcard .gn{font-weight:800;margin-top:6px;font-size:15px}
+.gcard .gp{color:var(--gold);font-weight:800;margin:3px 0 8px}
+.qty{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:9px}
+.qbtn{width:30px;height:30px;border-radius:9px;background:rgba(34,211,238,.14);border:1px solid var(--line);
+ color:var(--txt);font-size:17px;font-weight:800;line-height:1}
+.qbtn:hover{background:rgba(34,211,238,.25)}
+.qnum2{min-width:22px;font-weight:800;color:var(--acc2)}
+.mini-add{width:100%;background:linear-gradient(135deg,var(--acc),#0891b2);color:#03242e;font-weight:800;
+ padding:10px;border-radius:11px;font-size:13.5px}
+.mini-add:active{transform:scale(.95)}
+.gmeta{color:var(--muted);font-size:11.5px;margin-top:6px}
+
+/* корзина в заказе */
+.cartlist{margin-top:14px}
+.crow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+ border-radius:14px;padding:12px 14px;margin-bottom:10px;animation:popin .4s backwards}
+.crow .cpic{font-size:24px}
+.crow .cinfo{flex:1}
+.crow .cn{font-weight:800;font-size:15px}
+.crow .cq{color:var(--muted);font-size:12.5px}
+.crow .cs{color:var(--gold);font-weight:800}
+.cdel{background:none;color:var(--muted);font-size:17px;padding:6px 10px;border-radius:9px}
+.cdel:hover{color:var(--warn);background:rgba(255,142,122,.12)}
+.totalbox{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(103,232,249,.07));
+ border:1px solid var(--acc);border-radius:14px;padding:15px 18px;margin:16px 0;font-size:17px;font-weight:800}
+.totalbox .sum{color:var(--gold);font-size:20px}
+.empty{text-align:center;color:var(--muted);padding:40px 20px;line-height:1.7}
+.empty .ep{font-size:44px;animation:rock 3s ease-in-out infinite}
+
+/* форма заказа */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:700}
+.field input,.field textarea{width:100%;background:rgba(4,28,41,.6);border:1.5px solid var(--line);color:var(--txt);
+ padding:13px 15px;border-radius:12px;font-size:15px;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.field.err input{border-color:var(--warn);animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* оверлей успеха */
+#done{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+ background:radial-gradient(90% 70% at 50% 30%,#0a3d5c,var(--bg) 70%)}
+#done.show{display:flex;animation:fadein .4s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.donecard{text-align:center;padding:30px;max-width:340px;width:88%}
+.donefish{font-size:64px;animation:dance 1s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:translateX(-16px) scaleX(1) rotate(-6deg)}50%{transform:translateX(16px) scaleX(-1) rotate(6deg)}}
+.donecard h2{font-size:24px;margin:14px 0 8px}
+.donecard p{color:var(--muted);font-size:14px;line-height:1.6}
+.donecard .num{color:var(--gold);font-weight:800;font-size:16px;margin-top:10px}
+.rise-bub{position:absolute;bottom:-30px;border-radius:50%;border:1.5px solid rgba(103,232,249,.5);
+ animation:rise 3.2s ease-in forwards;opacity:0}
+@keyframes rise2{0%{opacity:0;transform:translateY(0)}12%{opacity:.9}100%{opacity:0;transform:translateY(-85vh)}}
+.okbtn{margin-top:22px;background:linear-gradient(135deg,var(--acc),#0891b2);color:#03242e;font-weight:800;
+ padding:13px 30px;border-radius:999px;font-size:15px}
 </style>
 </head>
 <body>
-<div class="bubbles" id="bubbles"></div>
-<span class="fishbg" style="top:12%;animation-duration:19s">🐟</span>
-<span class="fishbg" style="top:38%;animation-duration:26s;animation-delay:-9s">🐠</span>
-<span class="fishbg" style="top:68%;font-size:26px;animation-duration:33s;animation-delay:-17s">🐟</span>
-<main>
-<div class="bubble" id="app"></div>
-<footer>Рыбки от Ильи · живые, здоровые, с советами по уходу</footer>
-</main>
+<div id="wrap"><div id="app"></div></div>
+
+<nav id="nav"><div class="inner">
+ <button class="navbtn on" id="tab-quiz" onclick="showTab('quiz')"><span class="ic">🎣</span>Подбор</button>
+ <button class="navbtn" id="tab-catalog" onclick="showTab('catalog')"><span class="ic">🐠</span>Каталог<span class="badge" id="badge">0</span></button>
+ <button class="navbtn" id="tab-order" onclick="showTab('order')"><span class="ic">🧾</span>Заказ</button>
+</div></nav>
+
+<div id="done">
+ <div class="donecard">
+  <div class="donefish">🐠</div>
+  <h2>Заказ принят!</h2>
+  <p>Илья получил твою заявку и напишет, когда рыбочки приедут к тебе домой 🫧</p>
+  <div class="num" id="doneNum"></div>
+  <br><button class="okbtn" onclick="closeDone()">Отлично! 🎉</button>
+ </div>
+</div>
+
 <script>
 var FISH=[
- {n:"Гуппи",p:70,c:"мирная",t:["new","easy","small","any","classic"],d:"Живородящая классика: неприхотливы, яркие, плодятся сами. Идеальная первая рыбка.",lvl:"новичок"},
- {n:"Неоны",p:50,c:"мирная, стайная",t:["small","school","cheap","beauty"],d:"Маленькие светящиеся искорки. Лучше брать стайкой от 5-6 штук — так им спокойнее и красивее.",lvl:"новичок"},
- {n:"Данио",p:50,c:"мирная, активная",t:["active","cheap","school","top"],d:"Шустрые полосатые ракеты у поверхности. Неприхотливые, всегда в движении.",lvl:"новичок"},
- {n:"Меченосцы",p:100,c:"мирная",t:["new","easy","classic","small"],d:"Живородящие с «мечом» на хвосте, как гуппи — только крупнее и стройнее.",lvl:"новичок"},
- {n:"Моллинезии",p:75,c:"мирная",t:["easy","classic","mid"],d:"Крупнее гуппи, солидные и спокойные. Любят простор и чуть тёплую воду.",lvl:"новичок"},
- {n:"Анциструсы",p:150,c:"мирный сомик",t:["clean","bottom","big","useful"],d:"Сомик-чистильщик: сдирает водоросли со стёкол и декора. Работает за деньги.",lvl:"любой"},
- {n:"Коридорасы",p:75,c:"мирный сомик",t:["bottom","school","cheap","useful"],d:"Донные панцирные сомики. Живут группкой, копошатся в грунте — очень забавные.",lvl:"новичок"},
- {n:"Креветки",p:50,c:"мирные",t:["nano","cheap","exotic","beauty"],d:"Для нано-аквариумов и травников. Прозрачные и вишнёвые, живут даже в банке 5 л.",lvl:"с опытом"},
- {n:"Крабы",p:700,c:"отдельная история",t:["exotic","big","land","special"],d:"Красивы, но им нужен выход на сушу и крышка — аквариум обычный не подойдёт.",lvl:"с опытом",warn:true},
- {n:"Тернеция",p:80,c:"мирная, стайная",t:["school","mid","beauty"],d:"Серебристая «ласточка». Спокойная, но любит компанию себе подобных.",lvl:"новичок"},
- {n:"Скалярия",p:80,c:"НЕ мирная",t:["big","beauty","predator","mid"],d:"Красивая, но хищница: мелких соседей (неонов, гуппи) съест. Только к крупным.",lvl:"с опытом",warn:true}
+ {n:"Гуппи",p:70,e:"🐟",c:"мирная",t:["new","easy","small","any","classic"],d:"Живородящая классика: неприхотливы, яркие, плодятся сами. Идеальная первая рыбка.",lvl:"новичок"},
+ {n:"Неоны",p:50,e:"🐟",c:"мирная, стайная",t:["small","school","cheap","beauty"],d:"Маленькие светящиеся искорки. Лучше брать стайкой от 5-6 штук.",lvl:"новичок"},
+ {n:"Данио",p:50,e:"🐟",c:"мирная, активная",t:["active","cheap","school","top"],d:"Шустрые полосатые ракеты у поверхности.",lvl:"новичок"},
+ {n:"Меченосцы",p:100,e:"🐠",c:"мирная",t:["new","easy","classic","small"],d:"Живородящие с «мечом» на хвосте.",lvl:"новичок"},
+ {n:"Моллинезии",p:75,e:"🐠",c:"мирная",t:["easy","classic","mid"],d:"Крупнее гуппи, солидные и спокойные.",lvl:"новичок"},
+ {n:"Анциструсы",p:150,e:"🐬",c:"мирный сомик",t:["clean","bottom","big","useful"],d:"Сомик-чистильщик: сдирает водоросли со стёкол.",lvl:"любой"},
+ {n:"Коридорасы",p:75,e:"🐬",c:"мирный сомик",t:["bottom","school","cheap","useful"],d:"Донные панцирные сомики, копошатся в грунте.",lvl:"новичок"},
+ {n:"Креветки",p:50,e:"🦐",c:"мирные",t:["nano","cheap","exotic","beauty"],d:"Для нано-аквариумов, живут даже в банке 5 л.",lvl:"с опытом"},
+ {n:"Крабы",p:700,e:"🦀",c:"отдельная история",t:["exotic","big","land","special"],d:"Красивы, но нужен выход на сушу и крышка.",lvl:"с опытом",warn:true},
+ {n:"Тернеция",p:80,e:"🐟",c:"мирная, стайная",t:["school","mid","beauty"],d:"Серебристая «ласточка».",lvl:"новичок"},
+ {n:"Скалярия",p:80,e:"🐡",c:"НЕ мирная",t:["big","beauty","predator","mid"],d:"Красивая, но хищница: мелких съест.",lvl:"с опытом",warn:true}
 ];
 var Q=[
  {k:"size",q:"Какой у тебя аквариум?",a:["Маленький, до 20 л","Средний, 20-60 л","Большой, от 60 л","Ещё нет — только собираюсь"]},
@@ -95,20 +206,18 @@ var Q=[
  {k:"task",q:"Что тебе важнее?",a:["Красиво и спокойно","Чтобы чистили аквариум","Что-то необычное","Просто рыбок, недорого"]},
  {k:"budget",q:"Бюджет на рыбку?",a:["До 60 ₽","До 100 ₽","Не жалко, если того стоит"]}
 ];
-var answers={},stage=0;
+var answers={},stage=0,cart={},curTab="quiz";
 
-/* ===== АКВАРИУМ НА СТАРТЕ ===== */
+/* ===== аквариум ===== */
 var TANK_FISH=[{e:"🐟",s:26,v:.5},{e:"🐠",s:22,v:.8},{e:"🐟",s:18,v:1.15},{e:"🐠",s:28,v:.65},{e:"🐡",s:20,v:.9},{e:"🐟",s:16,v:1.3},{e:"🐠",s:24,v:.55}];
-var swimmers=[],tankOn=false,raf=null;
-
+var swimmers=[],tankOn=false;
 function buildTank(){
  var tank=document.getElementById("tank");if(!tank)return;
  tank.innerHTML="";
- /* водоросли и камушки */
  var decor=["🌱","🌿","🌱","☘️","🌿","🌱"];
  decor.forEach(function(d,i){
   var el=document.createElement("span");
-  el.className="kelp";el.textContent=d;
+  el.className="kelp"+(i%2?" kelp2":"");el.textContent=d;
   el.style.left=(4+i*15+Math.random()*5)+"%";
   el.style.animationDelay=(Math.random()*2).toFixed(2)+"s";
   el.style.fontSize=(26+Math.random()*14).toFixed(0)+"px";
@@ -128,24 +237,20 @@ function buildTank(){
   tank.appendChild(el);
   return {el:el,cfg:cfg,x:(i*12.7+Math.random()*7)%82+5,y:(i*13+Math.random()*9)%60+12,
    dir:Math.random()<.5?-1:1,v:cfg.v*(0.75+Math.random()*.5),
-   panic:0,bobP:Math.random()*6.28,turnT:0};
+   panic:0,bobP:Math.random()*6.28};
  });
 }
 function tankLoop(ts){
  requestAnimationFrame(tankLoop);
  if(!tankOn)return;
- var tank=document.getElementById("tank");if(!tank){return}
- var W=tank.clientWidth||460,H=tank.clientHeight||240;
- var t=(ts||0)/1000;
+ var tank=document.getElementById("tank");if(!tank)return;
  swimmers.forEach(function(f){
   f.bobP+=0.05;
   if(f.panic>0){f.panic-=1;}
   var spd=f.v*(f.panic>0?3.2:1);
   f.x+=f.dir*spd;
-  /* края: разворот */
   if(f.x>94){f.x=94;f.dir=-1}
   if(f.x<4){f.x=4;f.dir=1}
-  /* лёгкое вертикальное блуждание */
   f.y+=Math.sin(f.bobP)*0.12*(f.panic>0?2:1);
   if(f.y<8)f.y=8;if(f.y>88)f.y=88;
   f.el.style.left=f.x+"%";
@@ -154,21 +259,15 @@ function tankLoop(ts){
   f.el.style.opacity=f.panic>0?".95":".8";
  });
 }
-
-/* звук стука по стеклу */
-var audioCtx=null;
-var tapNo=0;
+var audioCtx=null,tapNo=0;
 function tapSound(){
- tapNo=(tapNo+1+Math.floor(Math.random()*2))%3; /* не повторять подряд */
+ tapNo=(tapNo+1+Math.floor(Math.random()*2))%3;
  try{
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  if(tapNo===0)knockGlass();
-  else if(tapNo===1)thudBass();
-  else fizzTap();
-  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(tapNo===0)knockGlass();else if(tapNo===1)thudBass();else fizzTap();
  }catch(e){}
 }
-function knockGlass(){ /* звонкий стук по стеклу */
+function knockGlass(){
  var t0=audioCtx.currentTime;
  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
  o.type="sine";o.frequency.setValueAtTime(720,t0);
@@ -176,9 +275,7 @@ function knockGlass(){ /* звонкий стук по стеклу */
  g.gain.setValueAtTime(.55,t0);
  g.gain.exponentialRampToValueAtTime(.001,t0+.11);
  o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+.12);
- var len=audioCtx.sampleRate*.04;
- var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
- var d=buf.getChannelData(0);
+ var len=audioCtx.sampleRate*.04,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);
  for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}
  var src=audioCtx.createBufferSource();src.buffer=buf;
  var bp=audioCtx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=1.2;
@@ -186,7 +283,7 @@ function knockGlass(){ /* звонкий стук по стеклу */
  g2.gain.exponentialRampToValueAtTime(.001,t0+.05);
  src.connect(bp).connect(g2).connect(audioCtx.destination);src.start(t0);
 }
-function thudBass(){ /* глухой низкий удар */
+function thudBass(){
  var t0=audioCtx.currentTime;
  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
  o.type="sine";o.frequency.setValueAtTime(160,t0);
@@ -194,9 +291,7 @@ function thudBass(){ /* глухой низкий удар */
  g.gain.setValueAtTime(.6,t0);
  g.gain.exponentialRampToValueAtTime(.001,t0+.16);
  o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+.17);
- var len=audioCtx.sampleRate*.06;
- var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
- var d=buf.getChannelData(0);
+ var len=audioCtx.sampleRate*.06,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);
  for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}
  var src=audioCtx.createBufferSource();src.buffer=buf;
  var lp=audioCtx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=500;
@@ -204,7 +299,7 @@ function thudBass(){ /* глухой низкий удар */
  g2.gain.exponentialRampToValueAtTime(.001,t0+.07);
  src.connect(lp).connect(g2).connect(audioCtx.destination);src.start(t0);
 }
-function fizzTap(){ /* двойной костяшками */
+function fizzTap(){
  var t0=audioCtx.currentTime;
  [0,.09].forEach(function(dt,i){
   var o=audioCtx.createOscillator(),g=audioCtx.createGain();
@@ -217,14 +312,13 @@ function fizzTap(){ /* двойной костяшками */
 }
 function glassTap(ev){
  tapSound();
- var tank=document.getElementById("tank");
- if(!tank)return;
+ var tank=document.getElementById("tank");if(!tank)return;
  var r=tank.getBoundingClientRect();
- var px=((ev.clientX-r.left)/r.width)*100, py=((ev.clientY-r.top)/r.height)*100;
+ var px=((ev.clientX-r.left)/r.width)*100,py=((ev.clientY-r.top)/r.height)*100;
  swimmers.forEach(function(f){
   var dx=f.x-px,dy=f.y-py;
   var dist=Math.sqrt(dx*dx*2.2+dy*dy*4);
-  if(dist<42){ /* близко — пугается */
+  if(dist<42){
    f.panic=90;
    var n=Math.max(dist,4);
    f.x+=dx/n*16;f.y+=dy/n*10;
@@ -235,21 +329,43 @@ function glassTap(ev){
  });
 }
 document.addEventListener("pointerdown",function(ev){
- if(ev.target.closest&&ev.target.closest("button"))return; /* кнопки не пугают */
+ if(ev.target.closest&&ev.target.closest("button,input,textarea,.navbtn"))return;
  glassTap(ev);
 },true);
 
-function start(){answers={};stage=0;renderStart()}
+/* ===== вкладки ===== */
+function showTab(id){
+ curTab=id;
+ ["quiz","catalog","order"].forEach(function(t){
+  document.getElementById("tab-"+t).classList.toggle("on",t===id);
+ });
+ if(id==="quiz"){renderQuiz()}else if(id==="catalog"){renderCatalog()}else{renderOrder()}
+ tankOn=(id==="quiz");
+ window.scrollTo(0,0);
+}
+function cartCount(){var n=0;for(var k in cart){n+=cart[k]}return n}
+function updateBadge(){
+ var b=document.getElementById("badge"),n=cartCount();
+ b.textContent=n;b.classList.toggle("show",n>0);
+}
+
+/* ===== подбор ===== */
+function renderQuiz(){
+ if(stage===0&&isEmpty(answers)){renderStart()}
+ else if(stage<Q.length){renderQ()}
+ else{result()}
+}
+function isEmpty(o){for(var k in o)return false;return true}
+function start(){answers={};stage=0;renderStart();updateBadge()}
 function renderStart(){
  document.getElementById("app").innerHTML =
   `<h1>Рыбка под тебя <span class="fishe">🐠</span></h1>
    <div class="tag">подбор за 5 вопросов</div>
    <div id="tank" class="tank"></div>
    <div class="hint">👆 Тапни по стеклу — рыбки разбегутся</div>
-   <div class="desc">Никаких «наугад»: расскажи про свой аквариум — подскажу, кто в нём заживёт хорошо. Все рыбки живые, от Ильи, с ценами.</div>
-   <div style="margin-top:18px"><button class="btn" onclick="next()">Начать подбор 🤿</button></div>`;
- buildTank();
- tankOn=true;
+   <div class="desc">Пройди подбор — узнай своих рыбок, добавь их в корзину и оформи заказ. Все рыбки живые, от Ильи, с ценами.</div>
+   <div class="center"><button class="btn" onclick="next()">Начать подбор 🤿</button></div>`;
+ buildTank();tankOn=true;
 }
 function renderQ(){var q=Q[stage];
  document.getElementById("app").innerHTML =
@@ -259,14 +375,12 @@ function renderQ(){var q=Q[stage];
    <div class="answers">${q.a.map(function(t,i){return `<button class="ans" style="--i:${i}" onclick="pick(${i})">${t}</button>`}).join("")}</div>
    <div id="tank" class="tank tank-mini"></div>`;
  buildTank();
- tankOn=true;
 }
 function pick(i){answers[Q[stage].k]=i;stage++;if(stage<Q.length){renderQ()}else{result()}}
 function next(){renderQ()}
 function ok(f,tags){return tags.some(function(t){return f.t.indexOf(t)>-1})}
 function whyList(f){
- var w=[];
- var size=answers.size,company=answers.company,care=answers.care,task=answers.task,budget=answers.budget;
+ var w=[],size=answers.size,company=answers.company,care=answers.care,task=answers.task,budget=answers.budget;
  if(size===0&&(f.t.indexOf("nano")>-1||f.t.indexOf("small")>-1))w.push("подойдёт для маленького объёма");
  if(size===1&&(f.t.indexOf("small")>-1||f.t.indexOf("mid")>-1))w.push("комфортно в среднем аквариуме");
  if(size===2)w.push("в большом объёме ей будет просторно");
@@ -278,7 +392,7 @@ function whyList(f){
  if(care===0&&f.lvl==="новичок")w.push("не требует опыта и сложного ухода");
  if(care===1&&f.t.indexOf("easy")>-1)w.push("проста в содержании");
  if(care===2&&f.lvl==="с опытом")w.push("интересна опытному аквариумисту");
- if(task===0&&ok(f,["beauty"]))w.push("красивый вид — как ты и хотел");
+ if(task===0&&ok(f,["beauty"]))w.push("красивый вид");
  if(task===1&&ok(f,["clean","useful"]))w.push("помогает с чистотой аквариума");
  if(task===2&&ok(f,["exotic"]))w.push("необычный питомец");
  if(task===3&&ok(f,["cheap"]))w.push("бюджетный вариант");
@@ -289,7 +403,6 @@ function whyList(f){
  return w.join(", ");
 }
 function result(){
- tankOn=false;
  var size=answers.size,company=answers.company,care=answers.care,task=answers.task;
  var scored=FISH.map(function(f){var s=0;
   if(size===0){if(f.t.indexOf("nano")>-1||f.t.indexOf("small")>-1)s+=3;if(f.t.indexOf("big")>-1)s-=3}
@@ -317,12 +430,143 @@ function result(){
     <div class="fname">${f.n}</div>
     <div class="fprice">${f.p} ₽</div>
     <div class="fmeta">${f.c} · сложность: ${f.lvl}</div>
-    <div class="desc">${f.d}</div>
+    <div class="desc" style="text-align:left;margin:6px 0 0">${f.d}</div>
     ${f.warn?`<div class="warn">⚠️ Важно: не селить к мелким соседям — может съесть или требует особых условий.</div>`:""}
     <div class="fwhy">Почему подходит: ${whyList(f)}.</div>
+    <button class="addbtn" onclick="addToCart('${f.n}')">В корзину 🛒</button>
    </div>`}).join("")+
-  `<div style="text-align:center"><button class="again" onclick="start()">Подобрать ещё раз 🔄</button></div>`;
+  `<div class="center"><button class="again" onclick="start()">Подобрать ещё раз 🔄</button></div>`;
 }
+
+/* ===== каталог ===== */
+function addToCart(n,fish){
+ cart[n]=cart[n]||{qty:0};
+ var f=FISH.filter(function(x){return x.n===n})[0];
+ cart[n]={qty:(cart[n].qty||0)+1,p:f.p};
+ updateBadge();
+ showTab2("catalog",n);
+}
+function showTab2(id,hl){
+ curTab=id;
+ ["quiz","catalog","order"].forEach(function(t){document.getElementById("tab-"+t).classList.toggle("on",t===id)});
+ renderCatalog(hl);
+ tankOn=false;
+ try{document.getElementById("tab-catalog").scrollIntoView({block:"end"})}catch(e){}
+}
+function inc(n,d){if(!cart[n])return;cart[n].qty+=d;if(cart[n].qty<1)delete cart[n];updateBadge();renderCatalog()}
+function delItem(n){delete cart[n];updateBadge();renderCatalog()}
+function renderCatalog(hl){
+ updateBadge();
+ var grid=FISH.map(function(f,i){
+  var inCart=cart[f.n]?cart[f.n].qty:0;
+  return `<div class="gcard" style="animation-delay:${i*0.05}s">
+   <div class="gpic">${f.e}</div>
+   <div class="gn">${f.n}</div>
+   <div class="gp">${f.p} ₽</div>
+   <div class="qty">
+    <button class="qbtn" onclick="inc('${f.n}',-1)">−</button>
+    <span class="qnum2">${inCart}</span>
+    <button class="qbtn" onclick="inc('${f.n}',1)">+</button>
+   </div>
+   <button class="mini-add" onclick="addToCart('${f.n}')">В корзину 🛒</button>
+   <div class="gmeta">${f.c}${f.warn?" · ⚠️":""}</div>
+  </div>`;
+ }).join("");
+ document.getElementById("app").innerHTML =
+  `<h1>Каталог 🐠</h1>
+   <div class="tag">все рыбки Ильи · можно добавлять по одной</div>
+   ${cartCount()>0?`<div class="center"><button class="btn" style="font-size:15px;padding:12px 26px" onclick="showTab('order')">К заказу → <b style="padding-left:4px">${cartCount()} шт</b> 🧾</button></div>`:""}
+   <div class="grid">${grid}</div>
+   ${cartCount()>0?`<div class="center"><button class="btn" style="font-size:15px;padding:12px 26px" onclick="showTab('order')">К заказу → ${cartCount()} шт 🧾</button></div>`:""}`;
+}
+
+/* ===== заказ ===== */
+function renderOrder(){
+ updateBadge();
+ if(!cartCount()){
+  document.getElementById("app").innerHTML =
+   `<h1>Заказ 🧾</h1>
+    <div class="empty">
+     <div class="ep">🛒</div>
+     Корзина пуста!<br>
+     Пройди <b>Подбор</b> — или добавь рыбок из <b>Каталога</b> 🐠
+     <div class="center"><button class="btn" style="font-size:15px;padding:12px 26px" onclick="showTab('quiz')">К подбору 🎣</button></div>
+    </div>`;
+  return;
+ }
+ var rows="",total=0,i=0;
+ for(var n in cart){
+  var f=FISH.filter(function(x){return x.n===n})[0];
+  var q=cart[n].qty,sum=f.p*q;total+=sum;
+  rows+=`<div class="crow" style="animation-delay:${i*0.07}s">
+   <span class="cpic">${f.e}</span>
+   <span class="cinfo"><span class="cn">${n}</span><br><span class="cq">${q} шт × ${f.p} ₽</span></span>
+   <span class="cs">${sum} ₽</span>
+   <button class="cdel" onclick="delItem('${n}')">✕</button>
+  </div>`;
+  i++;
+ }
+ document.getElementById("app").innerHTML =
+  `<h1>Заказ 🧾</h1>
+   <div class="tag">проверь и отправь Илье</div>
+   <div class="cartlist">${rows}</div>
+   <div class="totalbox"><span>Итого</span><span class="sum">${total} ₽</span></div>
+   <div class="field" id="f-name"><label>Как тебя зовут?</label><input id="i-name" placeholder="Имя"></div>
+   <div class="field" id="f-tel"><label>Куда написать?</label><input id="i-tel" placeholder="Телефон или Telegram @ник"></div>
+   <div class="field"><label>Комментарий (не обязательно)</label><textarea id="i-com" rows="2" placeholder="Адрес, пожелания…"></textarea></div>
+   <div class="center"><button class="btn" onclick="placeOrder()">Отправить заказ 🐠✨</button></div>`;
+}
+function placeOrder(){
+ var name=document.getElementById("i-name").value.trim();
+ var tel=document.getElementById("i-tel").value.trim();
+ var bad=false;
+ if(!name){document.getElementById("f-name").classList.add("err");bad=true}
+ if(!tel){document.getElementById("f-tel").classList.add("err");bad=true}
+ if(bad)return;
+ var order=[],total=0;
+ for(var n in cart){
+  var f=FISH.filter(function(x){return x.n===n})[0];
+  var q=cart[n].qty;order.push(q+"× "+n+" ("+(f.p*q)+" ₽)");total+=f.p*q;
+ }
+ console.log("ЗАКАЗ:",order,"| Итого:",total,"₽ |",name,"|",tel,"|",document.getElementById("i-com").value.trim());
+ cart={};updateBadge();
+ var num="RYB-"+Math.floor(1000+Math.random()*9000);
+ document.getElementById("doneNum").textContent="Номер заказа: "+num;
+ var d=document.getElementById("done");
+ d.classList.add("show");
+ /* уникальная анимация: пузырьки взлетают */
+ for(var b=0;b<18;b++){
+  var bub=document.createElement("div");
+  bub.className="rise-bub";
+  var sz=6+Math.random()*26;
+  bub.style.width=sz+"px";bub.style.height=sz+"px";
+  bub.style.left=(Math.random()*96+2)+"%";
+  bub.style.animationDuration=(1.8+Math.random()*2.2)+"s";
+  bub.style.animationDelay=(Math.random()*1.4)+"s";
+  bub.style.animationName="rise2";
+  d.appendChild(bub);
+ }
+}
+function closeDone(){
+ document.getElementById("done").classList.remove("show");
+ var bubs=document.querySelectorAll(".rise-bub");
+ bubs.forEach?bubs.forEach(function(x){x.remove()}):[].forEach.call(bubs,function(x){x.remove()});
+ stage=0;answers={};showTab("quiz");
+}
+
+/* фоновые пузырьки страницы */
+(function(){
+ for(var i=0;i<7;i++){
+  var b=document.createElement("div");
+  b.className="bubble";
+  var s=8+Math.random()*22;
+  b.style.width=s+"px";b.style.height=s+"px";
+  b.style.left=(Math.random()*96+2)+"vw";
+  b.style.animationDuration=(7+Math.random()*10)+"s";
+  b.style.animationDelay=(-Math.random()*12)+"s";
+  document.body.appendChild(b);
+ }
+})();
 start();
 requestAnimationFrame(tankLoop);
 </script>
