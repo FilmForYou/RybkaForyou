@@ -126,14 +126,14 @@ function buildTank(){
   el.className="swimmer";el.textContent=cfg.e;
   el.style.fontSize=cfg.s+"px";
   tank.appendChild(el);
-  return {el:el,cfg:cfg,x:Math.random()*80+5,y:Math.random()*65+12,
+  return {el:el,cfg:cfg,x:(i*12.7+Math.random()*7)%82+5,y:(i*13+Math.random()*9)%60+12,
    dir:Math.random()<.5?-1:1,v:cfg.v*(0.75+Math.random()*.5),
    panic:0,bobP:Math.random()*6.28,turnT:0};
  });
 }
 function tankLoop(ts){
- if(!tankOn)return;
  requestAnimationFrame(tankLoop);
+ if(!tankOn)return;
  var tank=document.getElementById("tank");if(!tank){return}
  var W=tank.clientWidth||460,H=tank.clientHeight||240;
  var t=(ts||0)/1000;
@@ -249,7 +249,7 @@ function renderStart(){
    <div class="desc">Никаких «наугад»: расскажи про свой аквариум — подскажу, кто в нём заживёт хорошо. Все рыбки живые, от Ильи, с ценами.</div>
    <div style="margin-top:18px"><button class="btn" onclick="next()">Начать подбор 🤿</button></div>`;
  buildTank();
- tankOn=true;if(!raf)raf=requestAnimationFrame(tankLoop);
+ tankOn=true;requestAnimationFrame(tankLoop);
 }
 function renderQ(){var q=Q[stage];
  document.getElementById("app").innerHTML =
@@ -259,7 +259,7 @@ function renderQ(){var q=Q[stage];
    <div class="answers">${q.a.map(function(t,i){return `<button class="ans" style="--i:${i}" onclick="pick(${i})">${t}</button>`}).join("")}</div>
    <div id="tank" class="tank tank-mini"></div>`;
  buildTank();
- tankOn=true;if(!raf)raf=requestAnimationFrame(tankLoop);
+ tankOn=true;requestAnimationFrame(tankLoop);
 }
 function pick(i){answers[Q[stage].k]=i;stage++;if(stage<Q.length){renderQ()}else{result()}}
 function next(){renderQ()}
