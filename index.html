@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рыбка под тебя — подбор аквариумных рыбок за 5 вопросов</title>
+<meta name="description" content="Мини-опрос: 5 вопросов — и мы подскажем, какие рыбки подойдут именно твоему аквариуму. Цены, характер, советы.">
+<style>
+@keyframes float-up{0%{transform:translateY(0) scale(1);opacity:.7}100%{transform:translateY(-120px) scale(1.6);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes bob2{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes swim{0%{transform:translateX(-8vw) scaleX(1)}49%{transform:translateX(105vw) scaleX(1)}50%{transform:translateX(105vw) scaleX(-1)}99%{transform:translateX(-8vw) scaleX(-1)}100%{transform:translateX(-8vw) scaleX(1)}}
+@keyframes fade-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(.93)}100%{transform:scale(1)}}
+@keyframes wave{0%{background-position:0 0}100%{background-position:80px 0}}
+:root{--bg:#04263b;--bg2:#0a4a63;--card:#0f3550e6;--card2:#123f63;--text:#eafcff;--muted:#a4d6e2;--accent:#22d3ee;--accent2:#ffb4a2;--gold:#ffd166}
+*{margin:0;padding:0;box-sizing:border-box}
+html{height:100%}
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:24px 16px;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg) 70%);position:relative;overflow-x:hidden}
+.bubbles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bubbles i{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.5),rgba(34,211,238,.15) 60%,transparent);animation:float-up linear infinite}
+.fishbg{position:fixed;font-size:34px;opacity:.14;z-index:0;pointer-events:none;animation:swim linear infinite}
+main{max-width:520px;width:100%;position:relative;z-index:1}
+.bubble{background:linear-gradient(165deg,var(--card),var(--card2));border-radius:24px;padding:28px 22px;box-shadow:0 14px 44px rgba(0,0,0,.45),0 0 0 1px rgba(34,211,238,.15),inset 0 1px 0 rgba(255,255,255,.08);margin-bottom:16px;animation:fade-in .5s ease both}
+h1{font-size:25px;margin-bottom:8px}
+h1 .fishe{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+.tag{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:14px;text-transform:uppercase}
+.desc{color:var(--muted);line-height:1.55;font-size:15px}
+.qnum{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:10px}
+.bar{height:8px;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;transition:width .5s cubic-bezier(.4,1.4,.5,1);background:linear-gradient(90deg,#22d3ee,#7dd3fc,#22d3ee);background-size:200% 100%;animation:wave 1.6s linear infinite}
+.question{font-size:19px;font-weight:600;margin-bottom:16px;line-height:1.35}
+.answers{display:flex;flex-direction:column;gap:10px}
+.ans{position:relative;background:rgba(255,255,255,.07);border:1.5px solid rgba(125,211,252,.25);color:var(--text);border-radius:14px;padding:13px 16px;font-size:15px;text-align:left;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;animation:fade-in .45s ease both;animation-delay:calc(var(--i)*60ms)}
+.ans:before{content:'🎣'}
+.ans:nth-child(2):before{content:'🫧'}
+.ans:nth-child(3):before{content:'🪸'}
+.ans:nth-child(4):before{content:'🌊'}
+.ans:hover{border-color:var(--accent);background:rgba(34,211,238,.16);transform:translateY(-2px);box-shadow:0 6px 18px rgba(34,211,238,.2)}
+.ans:active{transform:scale(.97) translateY(0)}
+.btn{background:linear-gradient(135deg,#22d3ee,#0ea5b7);color:#03212b;border:none;border-radius:14px;padding:14px 22px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 20px rgba(34,211,238,.35);transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 26px rgba(34,211,238,.5)}
+.btn:active{animation:pop .3s ease}
+.fishcard{background:linear-gradient(165deg,var(--card),var(--card2));border-radius:20px;padding:22px;margin-bottom:12px;border:1px solid rgba(34,211,238,.3);box-shadow:0 8px 26px rgba(0,0,0,.35);animation:fade-in .5s ease both;animation-delay:calc(var(--i)*140ms);position:relative;overflow:hidden}
+.fishcard:after{content:'🐠';position:absolute;right:14px;top:16px;font-size:22px;opacity:.5;animation:bob2 3.2s ease-in-out infinite}
+.fname{font-size:21px;font-weight:700;color:var(--accent)}
+.fprice{display:inline-block;background:rgba(255,209,102,.16);color:var(--gold);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:700;margin:6px 0}
+.fmeta{color:var(--muted);font-size:14px;margin-bottom:10px}
+.fwhy{background:rgba(34,211,238,.08);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 12px 12px 0;font-size:14px;line-height:1.55;color:#cdeff7;margin-top:8px}
+.warn{background:rgba(255,118,98,.13);border-left:3px solid #ff7662;padding:10px 14px;border-radius:0 12px 12px 0;font-size:14px;margin-top:10px;line-height:1.5}
+.again{margin-top:8px;background:rgba(255,255,255,.08);border:1.5px solid rgba(125,211,252,.3);color:var(--text);border-radius:14px;padding:12px 20px;font-size:15px;cursor:pointer;font-family:inherit;transition:.2s}
+.again:hover{border-color:var(--accent);transform:translateY(-2px)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding-top:6px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="bubbles" id="bubbles"></div>
+<span class="fishbg" style="top:12%;animation-duration:19s">🐟</span>
+<span class="fishbg" style="top:38%;animation-duration:26s;animation-delay:-9s">🐠</span>
+<span class="fishbg" style="top:68%;font-size:26px;animation-duration:33s;animation-delay:-17s">🐟</span>
+<main>
+<div class="bubble" id="app"></div>
+<footer>Рыбки от Ильи · живые, здоровые, с советами по уходу</footer>
+</main>
+<script>
+var FISH=[
+ {n:"Гуппи",p:70,c:"мирная",t:["new","easy","small","any","classic"],d:"Живородящая классика: неприхотливы, яркие, плодятся сами. Идеальная первая рыбка.",lvl:"новичок"},
+ {n:"Неоны",p:50,c:"мирная, стайная",t:["small","school","cheap","beauty"],d:"Маленькие светящиеся искорки. Лучше брать стайкой от 5-6 штук — так им спокойнее и красивее.",lvl:"новичок"},
+ {n:"Данио",p:50,c:"мирная, активная",t:["active","cheap","school","top"],d:"Шустрые полосатые ракеты у поверхности. Неприхотливые, всегда в движении.",lvl:"новичок"},
+ {n:"Меченосцы",p:100,c:"мирная",t:["new","easy","classic","small"],d:"Живородящие с «мечом» на хвосте, как гуппи — только крупнее и стройнее.",lvl:"новичок"},
+ {n:"Моллинезии",p:75,c:"мирная",t:["easy","classic","mid"],d:"Крупнее гуппи, солидные и спокойные. Любят простор и чуть тёплую воду.",lvl:"новичок"},
+ {n:"Анциструсы",p:150,c:"мирный сомик",t:["clean","bottom","big","useful"],d:"Сомик-чистильщик: сдирает водоросли со стёкол и декора. Работает за деньги.",lvl:"любой"},
+ {n:"Коридорасы",p:75,c:"мирный сомик",t:["bottom","school","cheap","useful"],d:"Донные панцирные сомики. Живут группкой, копошатся в грунте — очень забавные.",lvl:"новичок"},
+ {n:"Креветки",p:50,c:"мирные",t:["nano","cheap","exotic","beauty"],d:"Для нано-аквариумов и травников. Прозрачные и вишнёвые, живут даже в банке 5 л.",lvl:"с опытом"},
+ {n:"Крабы",p:700,c:"отдельная история",t:["exotic","big","land","special"],d:"Красивы, но им нужен выход на сушу и крышка — аквариум обычный не подойдёт.",lvl:"с опытом",warn:true},
+ {n:"Тернеция",p:80,c:"мирная, стайная",t:["school","mid","beauty"],d:"Серебристая «ласточка». Спокойная, но любит компанию себе подобных.",lvl:"новичок"},
+ {n:"Скалярия",p:80,c:"НЕ мирная",t:["big","beauty","predator","mid"],d:"Красивая, но хищница: мелких соседей (неонов, гуппи) съест. Только к крупным.",lvl:"с опытом",warn:true}
+];
+var Q=[
+ {k:"size",q:"Какой у тебя аквариум?",a:["Маленький, до 20 л","Средний, 20-60 л","Большой, от 60 л","Ещё нет — только собираюсь"]},
+ {k:"company",q:"Кто уже будет жить рядом?",a:["Никого пока — первый засел","Мелкие рыбки (гуппи, неоны)","Крупные рыбки","Не знаю"]},
+ {k:"care",q:"Есть ли у тебя опыт с аквариумом?",a:["Нет, я новичок","Немного есть","Опытный, готов возиться"]},
+ {k:"task",q:"Что тебе важнее?",a:["Красиво и спокойно","Чтобы чистили аквариум","Что-то необычное","Просто рыбок, недорого"]},
+ {k:"budget",q:"Бюджет на рыбку?",a:["До 60 ₽","До 100 ₽","Не жалко, если того стоит"]}
+];
+var answers={},stage=0;
+function start(){answers={};stage=0;renderStart()}
+function renderStart(){
+ document.getElementById("app").innerHTML =
+  `<h1>Рыбка под тебя <span class="fishe">🐠</span></h1>
+   <div class="tag">подбор за 5 вопросов</div>
+   <div class="desc">Никаких «наугад»: расскажи про свой аквариум — подскажу, кто в нём заживёт хорошо. Все рыбки живые, от Ильи, с ценами.</div>
+   <div style="margin-top:18px"><button class="btn" onclick="next()">Начать подбор 🤿</button></div>`;
+}
+function renderQ(){var q=Q[stage];
+ document.getElementById("app").innerHTML =
+  `<div class="qnum">вопрос ${stage+1} из ${Q.length}</div>
+   <div class="bar"><i style="width:${stage/Q.length*100}%"></i></div>
+   <div class="question">${q.q}</div>
+   <div class="answers">${q.a.map(function(t,i){return `<button class="ans" style="--i:${i}" onclick="pick(${i})">${t}</button>`}).join("")}</div>`;
+}
+function pick(i){answers[Q[stage].k]=i;stage++;if(stage<Q.length){renderQ()}else{result()}}
+function next(){renderQ()}
+function ok(f,tags){return tags.some(function(t){return f.t.indexOf(t)>-1})}
+function whyList(f){
+ var w=[];
+ var size=answers.size,company=answers.company,care=answers.care,task=answers.task,budget=answers.budget;
+ if(size===0&&(f.t.indexOf("nano")>-1||f.t.indexOf("small")>-1))w.push("подойдёт для маленького объёма");
+ if(size===1&&(f.t.indexOf("small")>-1||f.t.indexOf("mid")>-1))w.push("комфортно в среднем аквариуме");
+ if(size===2)w.push("в большом объёме ей будет просторно");
+ if(size===3&&f.lvl==="новичок")w.push("прощающий вариант для первого аквариума");
+ if(company===0&&f.lvl==="новичок")w.push("хорошо заживёт при первом заселе");
+ if(company===1&&f.warn)w.push("но с мелкими соседями селить нельзя");
+ if(company===2&&f.t.indexOf("big")>-1)w.push("уравновесит крупных соседей");
+ if(company===3&&f.lvl==="любой")w.push("не требует особого соседства");
+ if(care===0&&f.lvl==="новичок")w.push("не требует опыта и сложного ухода");
+ if(care===1&&f.t.indexOf("easy")>-1)w.push("проста в содержании");
+ if(care===2&&f.lvl==="с опытом")w.push("интересна опытному аквариумисту");
+ if(task===0&&ok(f,["beauty"]))w.push("красивый вид — как ты и хотел");
+ if(task===1&&ok(f,["clean","useful"]))w.push("помогает с чистотой аквариума");
+ if(task===2&&ok(f,["exotic"]))w.push("необычный питомец");
+ if(task===3&&ok(f,["cheap"]))w.push("бюджетный вариант");
+ if(budget===0&&f.p<=60)w.push("укладывается в бюджет до 60 ₽");
+ if(budget===1&&f.p<=100)w.push("укладывается в бюджет до 100 ₽");
+ if(budget===2)w.push("стоит своих денег");
+ if(!w.length)w.push("учтены твои ответы по объёму, соседям и опыту");
+ return w.join(", ");
+}
+function result(){
+ var size=answers.size,company=answers.company,care=answers.care,task=answers.task;
+ var scored=FISH.map(function(f){var s=0;
+  if(size===0){if(f.t.indexOf("nano")>-1||f.t.indexOf("small")>-1)s+=3;if(f.t.indexOf("big")>-1)s-=3}
+  if(size===1){if(f.t.indexOf("small")>-1||f.t.indexOf("mid")>-1)s+=3;if(f.t.indexOf("big")>-1&&f.n==="Скалярия")s+=1}
+  if(size===2){s+=2}
+  if(size===3){if(f.lvl==="новичок")s+=3;if(f.lvl==="с опытом")s-=2}
+  if(company===1){if(f.warn)s-=10;if(f.t.indexOf("school")>-1)s+=2}
+  if(company===2){if(f.warn)s+=3}
+  if(company===3){if(f.lvl==="новичок")s+=1}
+  if(care===0){if(f.lvl==="новичок")s+=3;if(f.lvl==="с опытом")s-=2}
+  if(care===1){if(f.lvl==="новичок")s+=1;if(f.lvl==="любой")s+=1}
+  if(care===2){if(f.lvl==="с опытом")s+=2;if(f.lvl==="любой")s+=1}
+  if(task===0&&ok(f,["beauty"]))s+=3;
+  if(task===1&&ok(f,["clean","useful"]))s+=4;
+  if(task===2&&ok(f,["exotic"]))s+=3;
+  if(task===3&&ok(f,["cheap"]))s+=3;
+  return {f:f,s:s}
+ }).sort(function(a,b){return b.s-a.s});
+ var top=scored.slice(0,3);
+ document.getElementById("app").innerHTML =
+  `<div class="qnum">твои рыбки</div>
+   <div class="bar"><i style="width:100%"></i></div>`+
+  top.map(function(x,xi){var f=x.f;
+   return `<div class="fishcard" style="--i:${xi}">
+    <div class="fname">${f.n}</div>
+    <div class="fprice">${f.p} ₽</div>
+    <div class="fmeta">${f.c} · сложность: ${f.lvl}</div>
+    <div class="desc">${f.d}</div>
+    ${f.warn?`<div class="warn">⚠️ Важно: не селить к мелким соседям — может съесть или требует особых условий.</div>`:""}
+    <div class="fwhy">Почему подходит: ${whyList(f)}.</div>
+   </div>`}).join("")+
+  `<div style="text-align:center"><button class="again" onclick="start()">Подобрать ещё раз 🔄</button></div>`;
+}
+start();
+
+</script>
+</body>
+</html>
