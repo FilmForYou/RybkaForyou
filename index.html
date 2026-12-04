@@ -249,7 +249,7 @@ function renderStart(){
    <div class="desc">Никаких «наугад»: расскажи про свой аквариум — подскажу, кто в нём заживёт хорошо. Все рыбки живые, от Ильи, с ценами.</div>
    <div style="margin-top:18px"><button class="btn" onclick="next()">Начать подбор 🤿</button></div>`;
  buildTank();
- tankOn=true;requestAnimationFrame(tankLoop);
+ tankOn=true;
 }
 function renderQ(){var q=Q[stage];
  document.getElementById("app").innerHTML =
@@ -259,7 +259,7 @@ function renderQ(){var q=Q[stage];
    <div class="answers">${q.a.map(function(t,i){return `<button class="ans" style="--i:${i}" onclick="pick(${i})">${t}</button>`}).join("")}</div>
    <div id="tank" class="tank tank-mini"></div>`;
  buildTank();
- tankOn=true;requestAnimationFrame(tankLoop);
+ tankOn=true;
 }
 function pick(i){answers[Q[stage].k]=i;stage++;if(stage<Q.length){renderQ()}else{result()}}
 function next(){renderQ()}
@@ -324,7 +324,7 @@ function result(){
   `<div style="text-align:center"><button class="again" onclick="start()">Подобрать ещё раз 🔄</button></div>`;
 }
 start();
-
+requestAnimationFrame(tankLoop);
 </script>
 </body>
 </html>
