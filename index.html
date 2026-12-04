@@ -47,6 +47,11 @@ h1 .fishe{display:inline-block;animation:bob 2.6s ease-in-out infinite}
 .tank:after{content:"";position:absolute;inset:0;background:radial-gradient(140% 80% at 50% -10%,rgba(125,211,252,.22),transparent 55%);pointer-events:none}
 .tank .glare{position:absolute;top:6px;left:8px;width:38%;height:14px;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(4px);pointer-events:none;transform:rotate(-3deg)}
 .swimmer{position:absolute;will-change:transform;left:0;top:0;transform:scaleX(-1);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));line-height:1;transition:opacity .3s}
+.kelp{position:absolute;bottom:-4px;font-size:34px;opacity:.5;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite;pointer-events:none;filter:saturate(.8)}
+.kelp:nth-child(odd){animation-duration:4.3s}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
+.tank-mini{height:120px;margin:10px 0 4px;border-radius:14px}
+.peb{position:absolute;bottom:2px;font-size:13px;opacity:.55;pointer-events:none}
 .hint{text-align:center;color:var(--muted);font-size:12px;margin-bottom:14px;letter-spacing:.3px}
 .fishcard{background:linear-gradient(165deg,var(--card),var(--card2));border-radius:20px;padding:22px;margin-bottom:12px;border:1px solid rgba(34,211,238,.3);box-shadow:0 8px 26px rgba(0,0,0,.35);animation:fade-in .5s ease both;animation-delay:calc(var(--i)*140ms);position:relative;overflow:hidden}
 .fishcard:after{content:'🐠';position:absolute;right:14px;top:16px;font-size:22px;opacity:.5;animation:bob2 3.2s ease-in-out infinite}
@@ -99,6 +104,23 @@ var swimmers=[],tankOn=false,raf=null;
 function buildTank(){
  var tank=document.getElementById("tank");if(!tank)return;
  tank.innerHTML="";
+ /* водоросли и камушки */
+ var decor=["🌱","🌿","🌱","☘️","🌿","🌱"];
+ decor.forEach(function(d,i){
+  var el=document.createElement("span");
+  el.className="kelp";el.textContent=d;
+  el.style.left=(4+i*15+Math.random()*5)+"%";
+  el.style.animationDelay=(Math.random()*2).toFixed(2)+"s";
+  el.style.fontSize=(26+Math.random()*14).toFixed(0)+"px";
+  tank.appendChild(el);
+ });
+ var peb=["🪨","🪨","🪨"];
+ peb.forEach(function(d,i){
+  var el=document.createElement("span");
+  el.className="peb";el.textContent=d;
+  el.style.left=(12+i*30+Math.random()*10)+"%";
+  tank.appendChild(el);
+ });
  swimmers=TANK_FISH.map(function(cfg,i){
   var el=document.createElement("span");
   el.className="swimmer";el.textContent=cfg.e;
@@ -135,28 +157,63 @@ function tankLoop(ts){
 
 /* звук стука по стеклу */
 var audioCtx=null;
+var tapNo=0;
 function tapSound(){
+ tapNo=(tapNo+1+Math.floor(Math.random()*2))%3; /* не повторять подряд */
  try{
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  var t0=audioCtx.currentTime;
-  /* глухой knock */
-  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type="sine";o.frequency.setValueAtTime(720,t0);
-  o.frequency.exponentialRampToValueAtTime(280,t0+.09);
-  g.gain.setValueAtTime(.55,t0);
-  g.gain.exponentialRampToValueAtTime(.001,t0+.11);
-  o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+.12);
-  /* короткий щелчок — шум */
-  var len=audioCtx.sampleRate*.04;
-  var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
-  var d=buf.getChannelData(0);
-  for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}
-  var src=audioCtx.createBufferSource();src.buffer=buf;
-  var bp=audioCtx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=1.2;
-  var g2=audioCtx.createGain();g2.gain.setValueAtTime(.35,t0);
-  g2.gain.exponentialRampToValueAtTime(.001,t0+.05);
-  src.connect(bp).connect(g2).connect(audioCtx.destination);src.start(t0);
+  if(tapNo===0)knockGlass();
+  else if(tapNo===1)thudBass();
+  else fizzTap();
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
  }catch(e){}
+}
+function knockGlass(){ /* звонкий стук по стеклу */
+ var t0=audioCtx.currentTime;
+ var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type="sine";o.frequency.setValueAtTime(720,t0);
+ o.frequency.exponentialRampToValueAtTime(280,t0+.09);
+ g.gain.setValueAtTime(.55,t0);
+ g.gain.exponentialRampToValueAtTime(.001,t0+.11);
+ o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+.12);
+ var len=audioCtx.sampleRate*.04;
+ var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+ var d=buf.getChannelData(0);
+ for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}
+ var src=audioCtx.createBufferSource();src.buffer=buf;
+ var bp=audioCtx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=1.2;
+ var g2=audioCtx.createGain();g2.gain.setValueAtTime(.35,t0);
+ g2.gain.exponentialRampToValueAtTime(.001,t0+.05);
+ src.connect(bp).connect(g2).connect(audioCtx.destination);src.start(t0);
+}
+function thudBass(){ /* глухой низкий удар */
+ var t0=audioCtx.currentTime;
+ var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type="sine";o.frequency.setValueAtTime(160,t0);
+ o.frequency.exponentialRampToValueAtTime(60,t0+.14);
+ g.gain.setValueAtTime(.6,t0);
+ g.gain.exponentialRampToValueAtTime(.001,t0+.16);
+ o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+.17);
+ var len=audioCtx.sampleRate*.06;
+ var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+ var d=buf.getChannelData(0);
+ for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}
+ var src=audioCtx.createBufferSource();src.buffer=buf;
+ var lp=audioCtx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=500;
+ var g2=audioCtx.createGain();g2.gain.setValueAtTime(.3,t0);
+ g2.gain.exponentialRampToValueAtTime(.001,t0+.07);
+ src.connect(lp).connect(g2).connect(audioCtx.destination);src.start(t0);
+}
+function fizzTap(){ /* двойной костяшками */
+ var t0=audioCtx.currentTime;
+ [0,.09].forEach(function(dt,i){
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type="triangle";o.frequency.setValueAtTime(i?520:640,t0+dt);
+  o.frequency.exponentialRampToValueAtTime(220,t0+dt+.07);
+  g.gain.setValueAtTime(.45,t0+dt);
+  g.gain.exponentialRampToValueAtTime(.001,t0+dt+.085);
+  o.connect(g).connect(audioCtx.destination);o.start(t0+dt);o.stop(t0+dt+.1);
+ });
 }
 function glassTap(ev){
  tapSound();
@@ -191,17 +248,18 @@ function renderStart(){
    <div class="hint">👆 Тапни по стеклу — рыбки разбегутся</div>
    <div class="desc">Никаких «наугад»: расскажи про свой аквариум — подскажу, кто в нём заживёт хорошо. Все рыбки живые, от Ильи, с ценами.</div>
    <div style="margin-top:18px"><button class="btn" onclick="next()">Начать подбор 🤿</button></div>`;
- tankOn=false;
- if(raf)cancelAnimationFrame(raf);
  buildTank();
- tankOn=true;raf=requestAnimationFrame(tankLoop);
+ tankOn=true;if(!raf)raf=requestAnimationFrame(tankLoop);
 }
-function renderQ(){var q=Q[stage];tankOn=false;
+function renderQ(){var q=Q[stage];
  document.getElementById("app").innerHTML =
   `<div class="qnum">вопрос ${stage+1} из ${Q.length}</div>
    <div class="bar"><i style="width:${stage/Q.length*100}%"></i></div>
    <div class="question">${q.q}</div>
-   <div class="answers">${q.a.map(function(t,i){return `<button class="ans" style="--i:${i}" onclick="pick(${i})">${t}</button>`}).join("")}</div>`;
+   <div class="answers">${q.a.map(function(t,i){return `<button class="ans" style="--i:${i}" onclick="pick(${i})">${t}</button>`}).join("")}</div>
+   <div id="tank" class="tank tank-mini"></div>`;
+ buildTank();
+ tankOn=true;if(!raf)raf=requestAnimationFrame(tankLoop);
 }
 function pick(i){answers[Q[stage].k]=i;stage++;if(stage<Q.length){renderQ()}else{result()}}
 function next(){renderQ()}
@@ -231,6 +289,7 @@ function whyList(f){
  return w.join(", ");
 }
 function result(){
+ tankOn=false;
  var size=answers.size,company=answers.company,care=answers.care,task=answers.task;
  var scored=FISH.map(function(f){var s=0;
   if(size===0){if(f.t.indexOf("nano")>-1||f.t.indexOf("small")>-1)s+=3;if(f.t.indexOf("big")>-1)s-=3}
