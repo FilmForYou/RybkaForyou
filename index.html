@@ -41,6 +41,13 @@ h1 .fishe{display:inline-block;animation:bob 2.6s ease-in-out infinite}
 .btn{background:linear-gradient(135deg,#22d3ee,#0ea5b7);color:#03212b;border:none;border-radius:14px;padding:14px 22px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 20px rgba(34,211,238,.35);transition:transform .15s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 26px rgba(34,211,238,.5)}
 .btn:active{animation:pop .3s ease}
+.tank{position:relative;height:230px;margin:14px 0 8px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,#0d4763,#082f43 55%,#0b3a52);border:1px solid rgba(34,211,238,.35);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.35);cursor:pointer}
+.tank:after{content:"";position:absolute;inset:0;background:radial-gradient(140% 80% at 50% -10%,rgba(125,211,252,.22),transparent 55%);pointer-events:none}
+.tank .glare{position:absolute;top:6px;left:8px;width:38%;height:14px;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(4px);pointer-events:none;transform:rotate(-3deg)}
+.swimmer{position:absolute;will-change:transform;left:0;top:0;transform:scaleX(-1);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));line-height:1;transition:opacity .3s}
+.hint{text-align:center;color:var(--muted);font-size:12px;margin-bottom:14px;letter-spacing:.3px}
 .fishcard{background:linear-gradient(165deg,var(--card),var(--card2));border-radius:20px;padding:22px;margin-bottom:12px;border:1px solid rgba(34,211,238,.3);box-shadow:0 8px 26px rgba(0,0,0,.35);animation:fade-in .5s ease both;animation-delay:calc(var(--i)*140ms);position:relative;overflow:hidden}
 .fishcard:after{content:'🐠';position:absolute;right:14px;top:16px;font-size:22px;opacity:.5;animation:bob2 3.2s ease-in-out infinite}
 .fname{font-size:21px;font-weight:700;color:var(--accent)}
@@ -84,15 +91,112 @@ var Q=[
  {k:"budget",q:"Бюджет на рыбку?",a:["До 60 ₽","До 100 ₽","Не жалко, если того стоит"]}
 ];
 var answers={},stage=0;
+
+/* ===== АКВАРИУМ НА СТАРТЕ ===== */
+var TANK_FISH=[{e:"🐟",s:26,v:.5},{e:"🐠",s:22,v:.8},{e:"🐟",s:18,v:1.15},{e:"🐠",s:28,v:.65},{e:"🐡",s:20,v:.9},{e:"🐟",s:16,v:1.3},{e:"🐠",s:24,v:.55}];
+var swimmers=[],tankOn=false,raf=null;
+
+function buildTank(){
+ var tank=document.getElementById("tank");if(!tank)return;
+ tank.innerHTML="";
+ swimmers=TANK_FISH.map(function(cfg,i){
+  var el=document.createElement("span");
+  el.className="swimmer";el.textContent=cfg.e;
+  el.style.fontSize=cfg.s+"px";
+  tank.appendChild(el);
+  return {el:el,cfg:cfg,x:Math.random()*80+5,y:Math.random()*65+12,
+   dir:Math.random()<.5?-1:1,v:cfg.v*(0.75+Math.random()*.5),
+   panic:0,bobP:Math.random()*6.28,turnT:0};
+ });
+}
+function tankLoop(ts){
+ if(!tankOn)return;
+ requestAnimationFrame(tankLoop);
+ var tank=document.getElementById("tank");if(!tank){return}
+ var W=tank.clientWidth||460,H=tank.clientHeight||240;
+ var t=(ts||0)/1000;
+ swimmers.forEach(function(f){
+  f.bobP+=0.05;
+  if(f.panic>0){f.panic-=1;}
+  var spd=f.v*(f.panic>0?3.2:1);
+  f.x+=f.dir*spd;
+  /* края: разворот */
+  if(f.x>94){f.x=94;f.dir=-1}
+  if(f.x<4){f.x=4;f.dir=1}
+  /* лёгкое вертикальное блуждание */
+  f.y+=Math.sin(f.bobP)*0.12*(f.panic>0?2:1);
+  if(f.y<8)f.y=8;if(f.y>88)f.y=88;
+  f.el.style.left=f.x+"%";
+  f.el.style.top=f.y+"%";
+  f.el.style.transform="translateY("+Math.sin(f.bobP)*6+"px) scaleX("+(f.dir>0?-1:1)+")"+(f.panic>0?" rotate("+f.dir*14+"deg)":"");
+  f.el.style.opacity=f.panic>0?".95":".8";
+ });
+}
+
+/* звук стука по стеклу */
+var audioCtx=null;
+function tapSound(){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  var t0=audioCtx.currentTime;
+  /* глухой knock */
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type="sine";o.frequency.setValueAtTime(720,t0);
+  o.frequency.exponentialRampToValueAtTime(280,t0+.09);
+  g.gain.setValueAtTime(.55,t0);
+  g.gain.exponentialRampToValueAtTime(.001,t0+.11);
+  o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+.12);
+  /* короткий щелчок — шум */
+  var len=audioCtx.sampleRate*.04;
+  var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  var d=buf.getChannelData(0);
+  for(var i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2)}
+  var src=audioCtx.createBufferSource();src.buffer=buf;
+  var bp=audioCtx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=1.2;
+  var g2=audioCtx.createGain();g2.gain.setValueAtTime(.35,t0);
+  g2.gain.exponentialRampToValueAtTime(.001,t0+.05);
+  src.connect(bp).connect(g2).connect(audioCtx.destination);src.start(t0);
+ }catch(e){}
+}
+function glassTap(ev){
+ tapSound();
+ var tank=document.getElementById("tank");
+ if(!tank)return;
+ var r=tank.getBoundingClientRect();
+ var px=((ev.clientX-r.left)/r.width)*100, py=((ev.clientY-r.top)/r.height)*100;
+ swimmers.forEach(function(f){
+  var dx=f.x-px,dy=f.y-py;
+  var dist=Math.sqrt(dx*dx*2.2+dy*dy*4);
+  if(dist<42){ /* близко — пугается */
+   f.panic=90;
+   var n=Math.max(dist,4);
+   f.x+=dx/n*16;f.y+=dy/n*10;
+   if(dx>0&&f.dir<0)f.dir=1;
+   if(dx<0&&f.dir>0)f.dir=-1;
+   if(f.y<8)f.y=8;if(f.y>88)f.y=88;if(f.x<4)f.x=4;if(f.x>94)f.x=94;
+  }
+ });
+}
+document.addEventListener("pointerdown",function(ev){
+ if(ev.target.closest&&ev.target.closest("button"))return; /* кнопки не пугают */
+ glassTap(ev);
+},true);
+
 function start(){answers={};stage=0;renderStart()}
 function renderStart(){
  document.getElementById("app").innerHTML =
   `<h1>Рыбка под тебя <span class="fishe">🐠</span></h1>
    <div class="tag">подбор за 5 вопросов</div>
+   <div id="tank" class="tank"></div>
+   <div class="hint">👆 Тапни по стеклу — рыбки разбегутся</div>
    <div class="desc">Никаких «наугад»: расскажи про свой аквариум — подскажу, кто в нём заживёт хорошо. Все рыбки живые, от Ильи, с ценами.</div>
    <div style="margin-top:18px"><button class="btn" onclick="next()">Начать подбор 🤿</button></div>`;
+ tankOn=false;
+ if(raf)cancelAnimationFrame(raf);
+ buildTank();
+ tankOn=true;raf=requestAnimationFrame(tankLoop);
 }
-function renderQ(){var q=Q[stage];
+function renderQ(){var q=Q[stage];tankOn=false;
  document.getElementById("app").innerHTML =
   `<div class="qnum">вопрос ${stage+1} из ${Q.length}</div>
    <div class="bar"><i style="width:${stage/Q.length*100}%"></i></div>
